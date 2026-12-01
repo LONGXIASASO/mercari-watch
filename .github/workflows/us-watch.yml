@@ -2,7 +2,8 @@ name: 美区煤炉监控
 
 # 每 10 分钟抓一次美区煤炉（章昊小卡），结果写 mus.json 到 main。
 # 路由：订阅里的美国节点起 Xray → 真 Chrome（无自动化开关）+ CDP 过 Cloudflare。
-# 钉钉：每小时汇总一次（本 workflow 内判断小时切换，需要 secrets.DINGTALK_*）。
+# 钉钉：有美区上新就立刻推（2026-12-01 改；原来是每小时汇总一次，已停）。
+#       日区小时汇总同日停掉，这条消息现在只播美区；日区数据仍正常抓、看板照旧。
 
 on:
   workflow_dispatch:
