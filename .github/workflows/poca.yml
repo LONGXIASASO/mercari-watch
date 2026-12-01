@@ -406,6 +406,9 @@ jobs:
                 XRAY_PID=$!
                 sleep 4
                 for P in 7891 7892 7893 7894; do
+                  # 诊断：打印该节点真实出口归属（判断是不是真韩国家宽 IP）
+                  EIP=$(curl -s -m 12 -x "http://127.0.0.1:$P" "http://ip-api.com/json/?fields=query,country,isp,as" 2>/dev/null | head -c 200 || true)
+                  [ -n "$EIP" ] && echo "     :$P 出口 ${EIP}"
                   if POCA_PROXY="http://127.0.0.1:$P" probe; then
                     PROXYURL="http://127.0.0.1:$P"; MODE="sub"; DETAIL="订阅 :$P $(lastline)"
                     echo "③ 订阅 :$P：$(lastline)"
