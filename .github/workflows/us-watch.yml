@@ -38,7 +38,9 @@ jobs:
       - name: 起 Xray（订阅里的美国节点）
         if: ${{ github.event.inputs.digest_replay == '' }}
         env:
-          POCA_SUB_URL: ${{ secrets.POCA_SUB_URL }}
+          # 美区走自己的订阅（V19-50G，美国 Vultr 节点），不再占用 SakuraCat 的韩国住宅流量
+          # 没配 MERCARI_US_SUB_URL 时回落到 POCA_SUB_URL
+          POCA_SUB_URL: ${{ secrets.MERCARI_US_SUB_URL || secrets.POCA_SUB_URL }}
         run: |
           set -o pipefail
           curl -sSL -m 180 -o /tmp/xray.zip \
