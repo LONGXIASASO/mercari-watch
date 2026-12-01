@@ -92,6 +92,14 @@ jobs:
     #    ⇒ 代价接受：Windows 计费两倍（仓库公开不限量）、每轮多装一遍 sharp、总耗时约 170s。
     #    ⚠️ 下面的平台适配代码（xray.exe / taskkill / RUNNER_OS 判断）不是「兼容保留」，
     #      而是**当前实际执行路径**，删不得。
+    # 🛑🛑 2026-12-01 10:40 用户定：卡市 Actions 通道**整条静默空转**（job 直接 skip）。
+    #    原因：站方现在只认「韩国 + 住宅宽带 ASN」，机房源 IP 一律 404/39
+    #          （Azure 直连、CF Worker、Vultr 首尔、DMIT 洛杉矶 四种源全试过，同代码同 UA 全灭；
+    #           同一份代码换本机韩国住宅出口就 200 正常翻页）。
+    #          ⇒ Actions 上永远抓不到，只会每轮产生「workflow 失败」邮件 + 钉钉停更告警，纯噪音。
+    #    卡市现在由本机跑：`bash _poca_cloud/_local_once.sh`（Clash 切韩国住宅节点 → 抓 → 发布 → 还原）。
+    #    ⚠️ 恢复方法：把这行 if 删掉即可；但**先确认站方已放开机房 IP**，否则一恢复就开始刷告警。
+    if: ${{ false }}
     runs-on: ${{ github.event.inputs.runner || 'windows-latest' }}
     timeout-minutes: 20
     # Windows runner 默认 shell 是 pwsh，下面全是 bash 脚本，所以统一指定。
