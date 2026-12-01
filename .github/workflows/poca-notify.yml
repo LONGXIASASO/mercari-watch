@@ -1,0 +1,71 @@
+name: 卡市降价推送
+
+# 为什么单独一个 workflow：
+#   卡市抓取只能在她本机的韩国住宅宽带上跑（站方拒机房 IP），poca.yml 已整条静默；
+#   但「降价/新上架推钉钉」只需要读 poca-data 里的档案、读仓库 secrets 里的钉钉密钥，
+#   完全不需要访问站方。所以抓取在本地、推送在 Actions，各干各的。
+#
+# 触发：本机 _local_cron.sh 每轮发布成功后 dispatch 一次（默认分支 main）。
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: '忽略「跌破上次推送价」限制，本轮所有降价都推'
+        required: false
+        default: ''
+
+concurrency:
+  group: poca-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 取 poca-data 最新档案
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p poca
+          for f in data.json state.json pchg.json darc.json subat.txt; do
+            code=$(curl -sSL -o "poca/$f" -w '%{http_code}' \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github.raw" \
+              "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/$f?ref=poca-data&t=$(date +%s)")
+            size=$(stat -c%s "poca/$f" 2>/dev/null || echo 0)
+            echo "  $f HTTP $code  ${size} 字节"
+            if [ "$code" != "200" ]; then echo "::error::$f 取不到（HTTP $code）"; exit 1; fi
+          done
+
+      # 钉钉集合图要靠 sharp 拼，有预编译二进制，约 10 秒
+      - name: 安装 sharp
+        run: npm install sharp --no-save --no-audit --no-fund
+
+      - name: 推送降价 / 新上架
+        env:
+          DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+          DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+          POCA_AT_MOBILES: ${{ secrets.DINGTALK_AT_MOBILES }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.force }}" = "1" ]; then
+            node poca/notify.js --force
+          else
+            node poca/notify.js
+          fi
+
+      # notify.js 会把「已经推过的价位」写回 poca/state.json 的 pushed，
+      # 不回写的话下一轮会把同一批降价再推一遍
+      - name: 回写推送基线到 poca-data
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node poca/_publish_data.js
