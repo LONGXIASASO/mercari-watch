@@ -24,7 +24,7 @@
    "seller": "Ellie",
    "seller_id": 736601681,
    "first_seen": 1796113796,
-   "last_seen": 1796119191,
+   "last_seen": 1796120199,
    "prev_price_usd": 12
   },
   {
@@ -42,7 +42,7 @@
    "img_url": "https://u-mercari-images.mercdn.net/photos/m32019262504_1.jpg?1796094103",
    "sold": false,
    "cond_id": null,
-   "query_label": "and2ble hao",
+   "query_label": "zb1 hao",
    "seller": "C2670609",
    "seller_id": 553856721,
    "first_seen": 1796094617,
@@ -130,7 +130,7 @@
    "img_url": "https://u-mercari-images.mercdn.net/photos/m13711918900_1.jpg?1796086724",
    "sold": true,
    "cond_id": null,
-   "query_label": "and2ble hao",
+   "query_label": "zb1 hao",
    "seller": "u.weremysunshine",
    "seller_id": 808619867,
    "first_seen": 1796086201,
@@ -222,7 +222,7 @@
    "seller": "milk bun",
    "seller_id": 915436340,
    "first_seen": 1796017194,
-   "last_seen": 1796119191,
+   "last_seen": 1796120199,
    "prev_price_usd": 8
   },
   {
@@ -460,7 +460,7 @@
    "img_url": "https://u-mercari-images.mercdn.net/photos/m65686397019_1.jpg?1795847916",
    "sold": false,
    "cond_id": null,
-   "query_label": "and2ble hao",
+   "query_label": "zb1 hao",
    "seller": "C2670609",
    "seller_id": 553856721,
    "first_seen": 1795847994,
@@ -832,13 +832,13 @@
    "list_ts": 1795827827,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m83324487961_1.jpg?1795827827&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m83324487961_1.jpg?1795827827",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zb1 hao",
    "seller": "C2670609",
    "seller_id": 553856721,
    "first_seen": 1795828799,
-   "last_seen": 1796116794,
+   "last_seen": 1796120199,
    "prev_price_usd": 9
   },
   {
@@ -1124,7 +1124,7 @@
    "seller": "yeosangie.angel",
    "seller_id": 600312783,
    "first_seen": 1795754410,
-   "last_seen": 1796119191,
+   "last_seen": 1796120199,
    "prev_price_usd": 20
   },
   {
@@ -2110,7 +2110,7 @@
    "img_url": "https://u-mercari-images.mercdn.net/photos/m63699940307_1.jpg?1795315983",
    "sold": false,
    "cond_id": null,
-   "query_label": "and2ble hao",
+   "query_label": "zb1 hao",
    "seller": "C2670609",
    "seller_id": 553856721,
    "first_seen": 1795317586,
