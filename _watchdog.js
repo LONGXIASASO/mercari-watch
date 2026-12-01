@@ -49,10 +49,16 @@ const WFS = [
     file: 'watch.yml', name: '煤炉', snap: 'mw.json', ref: 'main',
     link: SITE + '/?sharecode=L2A6N4ATZQ',
   },
-  {
-    file: 'poca.yml', name: '卡市', snap: 'data.json', ref: 'poca-data',
-    link: SITE + '/poca/?sharecode=L2A6N4ATZQ',
-  },
+  // 🛑 2026-12-01 10:40 用户定：卡市从看门狗里摘掉，不再补触发、不再推停更钉钉。
+  //    原因：卡市 Actions 通道已整条静默（poca.yml 的 job 加了 if: false），
+  //          站方只认韩国住宅 ASN，机房源 IP 永远 404/39，Actions 上抓不到；
+  //          留着这条只会「补触发 → 仍旧 skipped → 数据永远陈旧 → 每轮推一次停更告警」。
+  //    卡市改由本机跑：bash _poca_cloud/_local_once.sh
+  //    ⚠️ 恢复：取消下面四行注释，并同步恢复 poca.yml 的 job if。
+  // {
+  //   file: 'poca.yml', name: '卡市', snap: 'data.json', ref: 'poca-data',
+  //   link: SITE + '/poca/?sharecode=L2A6N4ATZQ',
+  // },
 ];
 
 async function api(path, opt = {}) {
