@@ -93,8 +93,14 @@ function trojanOut(uri) {
   const u = new URL(uri);
   const q = u.searchParams;
   const net = q.get('type') || 'tcp';
-  const host = q.get('sni') || u.hostname;
-  const ss = { network: net, security: 'tls', tlsSettings: { serverName: host, allowInsecure: false } };
+  // ⚠️⚠️ 2026-12-01 修：SakuraCat 这家的 trojan URI 用 `peer=` 传 SNI、并要求 `allowInsecure=1`
+  //    （实测 URI 参数只有 allowInsecure / peer / tfo，**没有 sni=**）。
+  //    原来只读 sni= 会退回 host（Sclass-xx.catcat321.com），TLS 握手直接挂 →
+  //    美区 11 个美国节点全灭：02:29 起跑 6 分钟一个都探不到，报「没有可用的美国节点」。
+  //    与卡市 `_sub2xray.js` 同源同修法，⛔ 别再改回 `q.get('sni') || u.hostname`。
+  const host = q.get('sni') || q.get('peer') || u.hostname;
+  const insecure = q.get('allowInsecure') === '1' || q.get('insecure') === '1';
+  const ss = { network: net, security: 'tls', tlsSettings: { serverName: host, allowInsecure: insecure } };
   if (net === 'ws') ss.wsSettings = { path: q.get('path') || '/', headers: { Host: q.get('host') || host } };
   return {
     name: decodeURIComponent(u.hash.slice(1)) || u.hostname,
