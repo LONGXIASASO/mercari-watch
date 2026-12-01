@@ -119,8 +119,11 @@ const HIST_MAX = 100;
 const HIST_KEEP_DAYS = 3;
 // 永久价格档案：单卡封顶的点数（按当前节奏约 8 次/小时全站摊，500 点足够好几年）
 const ARCH_MAX = 500;
-// 详情页每个「记录」区块最多下发多少条（再多就靠区块内滚动看，不下发省体积）
-const REC_MAX = 40;
+// 详情页每个「记录」区块最多下发多少条。
+// ⚠️ 2026-11-14 改：原来写死 40，热门卡攒过 40 条后详情页就会把更早的记录藏起来。
+//    用户要的是「记录了多少就显示多少」，所以直接对齐档案上限 —— 档案里有的，一条不截。
+//    （档案本身封顶 ARCH_MAX/DARC_MAX，等于「全量」的真边界。）
+const REC_MAX = ARCH_MAX;
 
 // ── 明细永久档案 darc.json（2026-11-11 新增）──
 // 站方的 /card/v1/<id>/sell|matching 每次只回最新 5 条（服务端硬截断，next 恒为 null），
@@ -129,8 +132,8 @@ const REC_MAX = 40;
 // 去重键 = 价格 + 完整时间戳（同价同秒不可能并存两条）。
 // 上限 80 条/卡/类：实际单卡很少能攒到，主要是防极端热门卡把档案撑爆。
 const DARC_MAX = 80;
-// 前端每个明细区块最多下发多少条
-const REC_D_MAX = 60;
+// 前端每个明细区块最多下发多少条（同样对齐档案上限，不再另外砍）
+const REC_D_MAX = DARC_MAX;
 
 // 把本轮抓到的明细行并进档案（只增不减），返回新增条数
 // ⚠️ 日期必须归一化成同一种格式再存：接口给的是 "2026-11-03T06:41:12"，
@@ -493,8 +496,9 @@ const CURL_ARGS = p => [
   '-H', 'User-Agent: ' + UA,
   '-H', 'Accept: application/json',
   '-H', 'Accept-Language: ko-KR,ko;q=0.9',
+  // 🚨 2026-12-01：站方新规则 —— 请求带 Referer 就判成网页端，/card/v3 一律回 404 NOT_FOUND。
+  //    实测（同一韩国住宅出口）：仅 UA+Accept → 200；再加 Referer → 404。⛔ 这个头永远不要再加回来。
   '-H', 'POCA-DISPLAY-LANGUAGE: ko',
-  '-H', 'Referer: https://pocamarket.com/',
   ...(KEY ? ['-H', 'x-poca-key: ' + KEY] : []),
   '-w', '\n__CODE__%{http_code}',
   'https://' + HOST + p,
@@ -517,7 +521,7 @@ function rawGetNode(p, timeout = 25000) {
       headers: {
         'User-Agent': UA, 'Accept': 'application/json',
         'Accept-Language': 'ko-KR,ko;q=0.9',
-        'POCA-DISPLAY-LANGUAGE': 'ko', 'Referer': 'https://pocamarket.com/',
+        'POCA-DISPLAY-LANGUAGE': 'ko',
         ...KHDR,
       },
     }, res => {
