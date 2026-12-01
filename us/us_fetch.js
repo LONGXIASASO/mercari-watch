@@ -669,26 +669,38 @@ const daiqie = (p, s) => ((Number(p) || 0) + (Number(s) || 0)) * 7.2 + 7;
     fs.writeFileSync(OUT, JSON.stringify(snap, null, 1));
     log(`快照写出：${items.length} 条（新增 ${fresh.length}，改价 ${changed.length}）→ ${OUT}`);
 
-    // ── 钉钉：每小时汇总一次（带集合图，跟卡市同一套）──
+    // ── 钉钉：有美区上新就立刻推（带集合图，跟卡市同一套）──
     /* ⚠️ 别再用「UTC 小时桶」判新小时（dg.hour）：cron 落在 :58 和 :08 两轮跨整点，
        UTC 小时一变两轮都当成「新的一小时」→ 同一张卡连播两遍（她 11-20 反馈）。
        改成「距上次成功播报满 55 分钟」，跟触发点落在哪分钟无关，一小时只会发一条。 */
     const dg = snap.digest;
     const since = Number(dg.flushed_at) || 0;
     const gapSec = t0 - since;
-    if (!since || gapSec >= 55 * 60) {
-      // ⚠️ 必须排除已售：items 里含「本轮没再出现、按残留标成 sold」的旧条目，
-      //    播报时它们早就卖掉了，放进「上新/降价」只会误导（她 11-20 明确指出）
-      const newList = items.filter(i => !i.sold && i.first_seen > since && i.first_seen >= t0 - 2 * 3600);
-      const dropList = changed.filter(i => !i.sold && (i.last_seen || 0) > since);
-      // 无条件进汇总：美区这一小时没动静时日区可能上了新卡，由 pushDigest 自己判断有没有内容
+    /* 🛑 2026-12-01 10:40 用户定：改为「有上新立刻通知」，并停掉日区小时汇总。
+       ① 不再等满 55 分钟：抓完这一轮，只要有美区新上架就立刻推；
+       ② 日区整段静音（pushDigest 里 jpFresh / jpChanges 已置空，fetchJpFresh 没删，随时可恢复）。
+       ⚠️ 只在「有上新」时推：纯改价不推，否则 10 分钟一轮能把人刷爆。
+          要连改价一起推，把下面 `else if (newList.length)` 改成
+          `else if (newList.length || dropList.length)`。
+       ⚠️ 必须排除已售：items 里含「本轮没再出现、按残留标成 sold」的旧条目，
+          播报时它们早就卖掉了，放进「上新/改价」只会误导（她 11-20 明确指出） */
+    const newList = items.filter(i => !i.sold && i.first_seen > since && i.first_seen >= t0 - 2 * 3600);
+    const dropList = changed.filter(i => !i.sold && (i.last_seen || 0) > since);
+    if (!since) {
+      // 首次运行只播种基线、不推：否则会把库里全部存量当成「刚上新」刷一整轮
+      log(`首次运行，建立播报基线 ${t0}，本轮不推`);
+      dg.flushed_at = t0;
+      delete dg.hour;
+      snap.digest = dg;
+      fs.writeFileSync(OUT, JSON.stringify(snap, null, 1));
+    } else if (newList.length) {
       const sent = await pushDigest(snap, newList, dropList, since, gapSec > 600 ? gapSec : 3600);
       if (sent) dg.flushed_at = t0;
       delete dg.hour;
       snap.digest = dg;
       fs.writeFileSync(OUT, JSON.stringify(snap, null, 1));
     } else {
-      log(`距上次播报 ${Math.round(gapSec / 60)} 分钟（未满 55），本轮不汇总`);
+      log(`本轮没有美区上新（改价 ${dropList.length} 条，距上次播报 ${Math.round(gapSec / 60)} 分钟），不推`);
     }
   } catch (e) {
     log('异常：', e.message);
@@ -822,7 +834,7 @@ function packCards(list, label, imgUrl, trunc, lineFn) {
 }
 
 function buildMd(p, snap) {
-  const L = [`### 🃏 章昊小卡 · 小时汇总（${snap.at_cn}）`, ''];
+  const L = [`### 🃏 章昊小卡 · 美区上新（${snap.at_cn}）`, ''];
   L.push(`[🇯🇵 日区看板](${JP_SITE})　｜　[🇺🇸 美区看板](${SITE})`, '');
   L.push(`**${p.label}**${p.of > 1 ? `（第 ${p.part}/${p.of} 段）` : ''}`, '');
   if (p.img) L.push(`![${p.label}](${p.img})`, '');
@@ -831,9 +843,7 @@ function buildMd(p, snap) {
     L.push(...p.lines(it, idx));
   });
   if (p.trunc > 0) L.push('', `> 另有 ${p.trunc} 条没列出，点上面看板看全部`);
-  const tail = JP_RATE > 0
-    ? `> 美区代切 =（卡价 + 运费）× 7.2 + 7；日区按实时汇率 1 日元 ≈ ${JP_RATE.toFixed(4)} 元折算`
-    : `> 美区代切 =（卡价 + 运费）× 7.2 + 7；日区按日元原价`;
+  const tail = `> 美区代切 =（卡价 + 运费）× 7.2 + 7`;
   L.push('', tail);
   return L.join('\n');
 }
@@ -842,10 +852,15 @@ async function pushDigest(snap, newList, dropList, sinceSec, winSec) {
   let sharp = null;
   try { sharp = require('sharp'); } catch (e) { log('⚠️ 环境里没装 sharp，本轮只发文字'); }
 
-  // 日区：上次播报之后的上新 + 改价（sinceSec 卡下界，同一张卡不会重播）
-  const jp = await fetchJpFresh(winSec || 3600, sinceSec);
-  const jpFresh = jp.fresh, jpChanges = jp.changes;
-  JP_RATE = (jpFresh.length || jpChanges.length) ? await fetchJpyCny() : 0;
+  /* 🛑 2026-12-01 用户定：日区小时通知停掉，这条消息只播美区。
+     fetchJpFresh() / fetchJpyCny() / jpCardLines / jpLabel 全部保留未删，
+     要恢复日区播报，把下面三行还原成：
+       const jp = await fetchJpFresh(winSec || 3600, sinceSec);
+       const jpFresh = jp.fresh, jpChanges = jp.changes;
+       JP_RATE = (jpFresh.length || jpChanges.length) ? await fetchJpyCny() : 0;
+     即可，其余拼装代码（jpAll / jpShow / jpImg / parts 里的日区段）都还在。 */
+  const jpFresh = [], jpChanges = [];
+  JP_RATE = 0;
 
   const nShow = newList.slice(0, SHEET_MAX);
   const dShow = dropList.slice(0, SHEET_MAX);
@@ -907,14 +922,14 @@ async function pushDigest(snap, newList, dropList, sinceSec, winSec) {
     const usLabelText = hasRise ? `🇺🇸 美区改价 ${dropList.length} 条` : `📉 美区降价 ${dropList.length} 条`;
     parts.push(...packCards(dShow, usLabelText, dropImg, 0, cardLines));
   }
-  if (!parts.length) { log('日区/美区都没有上新、改价或降价，不发汇总'); return false; }
+  if (!parts.length) { log('没有可播内容（美区既无上新也无改价），不发'); return false; }
 
   const mds = parts.map(p => buildMd(p, snap));
   log('──────── 消息预览 ────────');
   mds.forEach((m, i) => { log(`—— 第 ${i + 1}/${mds.length} 条 ——`); console.log(m); });
   log('──────────────────────────');
 
-  const title = `🃏 章昊小卡 日区${jpFresh.length}新${jpChanges.length ? '/' + jpChanges.length + '更新' : ''} 美区${newList.length}新${dropList.length ? '/' + dropList.length + '改价' : ''} · ${snap.at_cn}`;
+  const title = `🃏 章昊小卡 美区${newList.length}新${dropList.length ? '/' + dropList.length + '改价' : ''} · ${snap.at_cn}`;
   let ok = 0;
   for (let i = 0; i < mds.length; i++) {
     const t = mds.length > 1 ? `${title}（${i + 1}/${mds.length}）` : title;
