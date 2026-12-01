@@ -18,6 +18,10 @@ concurrency:
   group: poca-notify
   cancel-in-progress: false
 
+# GITHUB_TOKEN 默认只读：回写 poca-data 和上传集合图都需要写权限（poca.yml / us-watch.yml 同样声明）
+permissions:
+  contents: write
+
 jobs:
   notify:
     runs-on: ubuntu-latest
