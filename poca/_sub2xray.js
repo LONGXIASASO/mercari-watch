@@ -93,8 +93,11 @@ function trojanOut(uri) {
   const u = new URL(uri);
   const q = u.searchParams;
   const net = q.get('type') || 'tcp';
-  const host = q.get('sni') || u.hostname;
-  const ss = { network: net, security: 'tls', tlsSettings: { serverName: host, allowInsecure: false } };
+  // ⚠️ 有的机场用 peer= 传 SNI（如 2026-11-30 的 cat.cn-ping），且要求 allowInsecure=1 才握得上
+  const host = q.get('sni') || q.get('peer') || u.hostname;
+  // ⚠️⚠️ Xray 26 起 `allowInsecure` 已被删除，写进配置会**整个配置加载失败**（Failed to build TLS config），
+  //    表现是所有端口全 000、看起来像节点全灭。所以这里一律不输出该字段（12-01 实测踩坑）。
+  const ss = { network: net, security: 'tls', tlsSettings: { serverName: host } };
   if (net === 'ws') ss.wsSettings = { path: q.get('path') || '/', headers: { Host: q.get('host') || host } };
   return {
     name: decodeURIComponent(u.hash.slice(1)) || u.hostname,
@@ -174,10 +177,8 @@ function clashOut(o) {
   const host = String(wsHead.Host || wsHead.host || o.servername || o.sni || server);
   const ss = { network: net, security: tls ? 'tls' : 'none' };
   if (tls) {
-    ss.tlsSettings = {
-      serverName: String(o.servername || o.sni || host),
-      allowInsecure: o['skip-cert-verify'] === true || o['skip-cert-verify'] === 'true',
-    };
+    // ⚠️ Xray 26 已删除 allowInsecure，输出该字段会让整份配置加载失败 → 一律不写
+    ss.tlsSettings = { serverName: String(o.servername || o.sni || host) };
   }
   if (net === 'ws') ss.wsSettings = { path: String(wsOpts.path || '/'), headers: { Host: host } };
   else if (net === 'grpc') {
@@ -253,15 +254,19 @@ const isKR = n => /韩|韓國|韩国|首尔|首爾|\bKR\b|Korea|Seoul/i.test(n);
     log: { loglevel: 'warning' },
     inbounds: [], outbounds: [], routing: { domainStrategy: 'AsIs', rules: [] },
   };
+  const map = [];   // 端口 → 节点名（给 _local_cron.sh 挑韩国出口用，配置本身不含节点名）
   nodes.forEach((n, i) => {
     const port = PORT0 + i;
     const inTag = 'in' + i, outTag = 'out' + i;
     cfg.inbounds.push({ tag: inTag, listen: '127.0.0.1', port, protocol: 'http' });
     cfg.outbounds.push(Object.assign({ tag: outTag }, n.out));
     cfg.routing.rules.push({ type: 'field', inboundTag: [inTag], outboundTag: outTag });
-    console.log(`  端口 ${port} ← ${n.name}（${n.out.protocol}${isKR(n.name) ? ' · 韩国优先' : ''}）`);
+    map.push({ port, name: n.name, protocol: n.out.protocol, kr: isKR(n.name) });
+    if (i < 8 || isKR(n.name)) console.log(`  端口 ${port} ← ${n.name}（${n.out.protocol}${isKR(n.name) ? ' · 韩国优先' : ''}）`);
   });
   cfg.outbounds.push({ tag: 'direct', protocol: 'freedom' });
   fs.writeFileSync(OUT, JSON.stringify(cfg, null, 2));
-  console.log(`✅ 已生成 ${OUT}：${nodes.length} 个节点，跳过 ${skipped} 行`);
+  fs.writeFileSync(OUT.replace(/\.json$/i, '') + '.map.json', JSON.stringify(map, null, 1));
+  const krCnt = map.filter(m => m.kr).length;
+  console.log(`✅ 已生成 ${OUT}：${nodes.length} 个节点（韩国 ${krCnt} 个），跳过 ${skipped} 行`);
 })().catch(e => { console.error('失败：' + e.message); process.exit(1); });
