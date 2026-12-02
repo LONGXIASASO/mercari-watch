@@ -69,21 +69,24 @@ jobs:
             sleep 8
             i=0
             while [ "$i" -lt "$N" ]; do probe_one $((BASE+i)); i=$((i+1)); done
-            if [ -n "$PROBE_HIT" ]; then
-              echo "  ✅ 命中节点 :$PROBE_HIT"
-              echo "  ── 用真实代码路径复验（poca.js --probe，curl 传输层、无 Referer）──"
-              POCA_HTTP=curl POCA_PROXY="http://127.0.0.1:$PROBE_HIT" node poca/poca.js --probe 2>&1 | tail -6 || true
-            else
-              echo "  ❌ 该组全不通"
-              echo "  ── xray 日志末 5 行 ──"
-              tail -5 "/tmp/xs$BASE.log" 2>/dev/null | sed 's/^/     /' || true
+            # 不管通不通，都在第一个节点上跑一遍「客户端矩阵」：
+            # 2026-11-13 定论是站方按客户端 TLS 指纹分流（curl 过、node h2 不过）。
+            # 这回出口 IP 已确认干净（韩国 64.176.234.49）却仍 404/39，
+            # 就要分清是「Azure 上这个 curl 被认」还是「三个客户端全被认」。
+            echo "  ── 客户端矩阵（:$BASE，真实代码路径 poca.js --probe）──"
+            for T in curl h2 http1; do
+              R=$(POCA_HTTP=$T POCA_PROXY="http://127.0.0.1:$BASE" node poca/poca.js --probe 2>&1 | tail -2 | tr '\n' ' ')
+              echo "     [$T] $R"
+            done
+            if [ -z "$PROBE_HIT" ]; then
+              echo "  ── xray 日志末 3 行 ──"
+              tail -3 "/tmp/xs$BASE.log" 2>/dev/null | sed 's/^/     /' || true
             fi
             kill_xray
             sleep 2
           }
 
-          run_group "① V19-50G 韩国（Vultr 首尔机房）" "$SUB_V19" 7891 4
-          run_group "② SakuraCat 韩国住宅（对照组）"   "$SUB_SAKURA" 7901 5
+          run_group "① V19-50G 韩国（Vultr 首尔机房）" "$SUB_V19" 7891 2
 
           echo "════ 结论 ════"
           echo "看上面每组 :端口 → 200/xxxx 还是 404/39；200 = 该环境下可用。"
