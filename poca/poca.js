@@ -93,8 +93,13 @@ const Q = process.env.POCA_Q || '장하오';
 //      app.phocamarket.com/p95iazh → 286098  You had me at HELLO Counting Stars（另一个版本）
 //      app.phocamarket.com/r32ua8q → 478988  Sequence 01: Curiosity KPOP STORE (AND2BLE)
 //      app.phocamarket.com/2mm01qg → 455553  2026 ZB1 WORLD TOUR ENCORE IN SEOUL MAGNETIC CARD CASE
-const PINS = String(process.env.POCA_PIN
-  || '436791:MAKESTAR 리키,477376,236079,290389,286098,478988,455553')
+// ⛔ 2026-12-02 她要求停掉这 7 张 RICKY 固定卡：每轮白花 7~13 个请求（1 次搜索 + 6 次 /card/v1/<id>），
+//    卡市现在卡得只剩本机一条路，能省的请求都该省。默认值已清空（不给 env 就是空数组）。
+//    ✅ 要恢复**不用改代码**，给环境变量就行，原来的 id 串原样留在这里：
+//      POCA_PIN='436791:MAKESTAR 리키,477376,236079,290389,286098,478988,455553'
+//    前端 `_poca_deploy/index.html` 的 RICKY_IDS 也没删，两边一起恢复才会出现「Ricky 固定」那一档。
+const PINS_IDS_ALL = '436791:MAKESTAR 리키,477376,236079,290389,286098,478988,455553';
+const PINS = String(process.env.POCA_PIN || '')
   .split(',').map(s => s.trim()).filter(Boolean)
   .map(s => {
     const i = s.indexOf(':');
