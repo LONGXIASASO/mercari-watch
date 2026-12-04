@@ -1,6 +1,6 @@
 {
- "at": "2026-12-04T14:14:17.000Z",
- "at_cn": "12/4 22:14:",
+ "at": "2026-12-04T14:43:47.000Z",
+ "at_cn": "12/4 22:43:",
  "window_hours": 72,
  "rate": 7.2,
  "fee": 7,
@@ -4056,6 +4056,14 @@
  ],
  "runs": [
   {
+   "ran_at": "2026-12-04T14:43:47.000Z",
+   "win_hours": 72,
+   "fetched": 0,
+   "matched": 0,
+   "fresh": 0,
+   "changed": 0
+  },
+  {
    "ran_at": "2026-12-04T14:14:17.000Z",
    "win_hours": 72,
    "fetched": 0,
@@ -4372,14 +4380,6 @@
    "win_hours": 72,
    "fetched": 513,
    "matched": 147,
-   "fresh": 0,
-   "changed": 0
-  },
-  {
-   "ran_at": "2026-12-04T07:29:57.000Z",
-   "win_hours": 72,
-   "fetched": 513,
-   "matched": 158,
    "fresh": 0,
    "changed": 0
   }
