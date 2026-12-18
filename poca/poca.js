@@ -72,7 +72,17 @@ const USE_BATCH = !PROXY && !!process.env.POCA_HOST && String(process.env.POCA_B
 const BATCH_CONC = Math.max(1, Math.min(8, Number(process.env.POCA_BATCH_CONC) || 2));
 // 等效上游并发 = BATCH_CONC × BATCH = 2×20 = 40（原来 h2 是 16~20，实测 0 失败）
 
-const UA_APP = 'PocaMarket/2.7.4 (iPhone; iOS 18.0)';
+// 🚨🚨 2026-12-04 第四次事故：站方把「旧 App UA」也拉黑了。
+//      实测（同一个韩国出口 125.251.134.200，重复 3 次全一致）：
+//        User-Agent: PocaMarket/2.7.4 (iPhone; iOS 18.0)  → 404 39 字节  ❌ 已被拉黑
+//        User-Agent: PocaMarket/…（任意版本、任意平台）    → 404          ❌ 规则是 ^PocaMarket/
+//        User-Agent: Mozilla/5.0 …                        → 404          ❌ 浏览器也照旧拒
+//        User-Agent: pocamarket/2.7.4 (iPhone; iOS 18.0)  → 200 正常 JSON ✅ 现在用这个
+//        User-Agent: curl/8.4.0                           → 200（能用但不像 App，留作应急）
+//      ⇒ 判据是「UA 前缀黑名单」，不是 IP、不是语言头、不是 Cookie。
+//        （顺带排除：POCA-LANGUAGE / POCA-CURRENCY / CF-IPCountry / Accept-Language /
+//          PocaMarket/2.8 / POCAMARKET 全大写 —— 全都无效，别再去调这些）
+const UA_APP = 'pocamarket/2.7.4 (iPhone; iOS 18.0)';
 const UA_WEB = 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 let UA = process.env.POCA_UA || UA_APP;
 const Q = process.env.POCA_Q || '장하오';
