@@ -1,24 +1,72 @@
-name: _probe_poca（临时探针，用完即删）
+name: _probe_poca（云端通道验证，用完即删）
 
+# 目的（2026-12-18）：验证卡市能否脱离本机、在 GitHub Actions 云端直接更新。
+# 背景：12-02 曾定论「Azure 链路被拒」——但那时用的是已被拉黑的大写 UA `PocaMarket/2.7.4`；
+#       现在 UA 已换成小写 `pocamarket/2.7.4`，且站方已不再按 IP 国别拦。
+# 本 workflow 只发请求、打印状态码，**不写 poca-data、不发钉钉、不改仓库**；任何步骤失败都 exit 0。
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   probe:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-      - name: 缓存 Chromium
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/puppeteer
-          key: puppeteer-${{ runner.os }}-${{ hashFiles('package.json') }}
-          restore-keys: puppeteer-${{ runner.os }}-
-      - name: 安装依赖
-        run: npm install --no-audit --no-fund
-      - name: 跑探针
-        run: node _probe_poca_test.js
+          node-version: '22'
+
+      - name: 探针
+        shell: bash
+        env:
+          SUB_GOLD: ${{ secrets.MERCARI_US_SUB_URL }}
+        run: |
+          set +e
+          set +o pipefail
+          UA_NEW='pocamarket/2.7.4 (iPhone; iOS 18.0)'
+          UA_OLD='PocaMarket/2.7.4 (iPhone; iOS 18.0)'
+          URL='https://phocamarket.com/card/v3/search?q=%EC%9E%A5%ED%95%98%EC%98%A4'
+
+          echo "════ 0. 环境 ════"
+          echo "runner=$RUNNER_OS  node=$(node -v)"
+          echo "源出口 IP: $(curl -s -m 15 https://api.ipify.org)"
+
+          echo "════ A. 直连（Azure 源 IP，不挂代理）════"
+          for U in "$UA_NEW" "$UA_OLD"; do
+            printf '  curl UA=%-40s ' "$U"
+            curl -s -o /tmp/a.bin --max-time 25 -A "$U" -w 'code=%{http_code} bytes=%{size_download}\n' "$URL"
+          done
+          echo "  ── 真实代码路径 poca.js --probe（直连）──"
+          POCA_UA="$UA_NEW" node poca/poca.js --probe 2>&1 | tail -3
+
+          echo "════ B. 挂 GOLD 节点（MERCARI_US_SUB_URL）════"
+          if [ -z "$SUB_GOLD" ]; then echo "  ⚠️ 该 secret 为空，跳过"; exit 0; fi
+          curl -sSL -m 180 -o /tmp/xray.zip \
+            'https://github.com/XTLS/Xray-core/releases/latest/download/Xray-windows-64.zip'
+          mkdir -p /tmp/xray && unzip -oq /tmp/xray.zip -d /tmp/xray
+          ls -la /tmp/xray/xray.exe
+          POCA_SUB_URL="$SUB_GOLD" node poca/_sub2xray.js --out /tmp/xg.json --port 7911 2>&1 | tail -6
+          if [ ! -s /tmp/xg.json ]; then echo "  ⚠️ 配置生成失败"; exit 0; fi
+          /tmp/xray/xray.exe run -c /tmp/xg.json > /tmp/xg.log 2>&1 &
+          sleep 8
+          for P in 7911 7912 7913 7914 7915 7916; do
+            CC=$(curl -s --max-time 12 -x "http://127.0.0.1:$P" https://ipinfo.io/json 2>/dev/null \
+                 | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);process.stdout.write((j.country||'-')+' '+(j.city||''))}catch(e){process.stdout.write('-')}})")
+            printf '  :%s [%-12s] curl ' "$P" "$CC"
+            curl -s -o /tmp/b.bin --max-time 30 -x "http://127.0.0.1:$P" -A "$UA_NEW" \
+              -w 'code=%{http_code} bytes=%{size_download} t=%{time_total}s\n' "$URL"
+            R=$(POCA_PROXY="http://127.0.0.1:$P" node poca/poca.js --probe 2>&1 | tail -1)
+            echo "       poca.js --probe → $R"
+          done
+          echo "  ── xray 日志末 3 行 ──"
+          tail -3 /tmp/xg.log 2>/dev/null | sed 's/^/     /'
+          taskkill //F //IM xray.exe >/dev/null 2>&1 || true
+
+          echo "════ 结论 ════"
+          echo "A 直连 200 = Azure 源本身已放行（云端可完全脱离本机）；B 任一端 200 = 云端挂机场节点可用。"
+          exit 0
