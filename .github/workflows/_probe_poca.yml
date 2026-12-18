@@ -48,7 +48,14 @@ jobs:
           if [ -z "$SUB_GOLD" ]; then echo "  ⚠️ 该 secret 为空，跳过"; exit 0; fi
           curl -sSL -m 180 -o /tmp/xray.zip \
             'https://github.com/XTLS/Xray-core/releases/latest/download/Xray-windows-64.zip'
-          mkdir -p /tmp/xray && unzip -oq /tmp/xray.zip -d /tmp/xray
+          mkdir -p /tmp/xray
+          if command -v unzip >/dev/null 2>&1; then
+            unzip -oq /tmp/xray.zip -d /tmp/xray
+          elif [ -x "/c/Program Files/7-Zip/7z.exe" ]; then
+            "/c/Program Files/7-Zip/7z.exe" x -y -o/tmp/xray /tmp/xray.zip >/dev/null
+          else
+            tar -xf /tmp/xray.zip -C /tmp/xray
+          fi
           ls -la /tmp/xray/xray.exe
           POCA_SUB_URL="$SUB_GOLD" node poca/_sub2xray.js --out /tmp/xg.json --port 7911 2>&1 | tail -6
           if [ ! -s /tmp/xg.json ]; then echo "  ⚠️ 配置生成失败"; exit 0; fi
