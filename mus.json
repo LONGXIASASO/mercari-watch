@@ -1,6 +1,6 @@
 {
- "at": "2026-12-19T18:30:16.000Z",
- "at_cn": "12/20 02:30",
+ "at": "2026-12-19T18:40:19.000Z",
+ "at_cn": "12/20 02:40",
  "window_hours": 72,
  "rate": 7.2,
  "fee": 7,
@@ -24,7 +24,7 @@
    "seller": "Must read my profile",
    "seller_id": 570093996,
    "first_seen": 1797692429,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 32
   },
   {
@@ -40,13 +40,13 @@
    "list_ts": 1797689477,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m31428156657_1.jpg?1797689477&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m31428156657_1.jpg?1797689477",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "dayzuzu",
    "seller_id": 810063177,
    "first_seen": 1797689405,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 5
   },
   {
@@ -68,7 +68,7 @@
    "seller": "kazu",
    "seller_id": 439019862,
    "first_seen": 1797662406,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 5.7
   },
   {
@@ -90,7 +90,7 @@
    "seller": "oatmilklatte",
    "seller_id": 978750088,
    "first_seen": 1797650441,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 11
   },
   {
@@ -112,7 +112,7 @@
    "seller": "oatmilklatte",
    "seller_id": 978750088,
    "first_seen": 1797650441,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12.5
   },
   {
@@ -134,7 +134,7 @@
    "seller": "oatmilklatte",
    "seller_id": 978750088,
    "first_seen": 1797630612,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 8.5
   },
   {
@@ -156,7 +156,7 @@
    "seller": "oatmilklatte",
    "seller_id": 978750088,
    "first_seen": 1797630612,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 8.5
   },
   {
@@ -178,7 +178,7 @@
    "seller": "oatmilklatte",
    "seller_id": 978750088,
    "first_seen": 1797630014,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 8.75
   },
   {
@@ -200,7 +200,7 @@
    "seller": "ZTXS",
    "seller_id": 152872069,
    "first_seen": 1797622331,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 28
   },
   {
@@ -222,7 +222,7 @@
    "seller": "itshaover",
    "seller_id": 463892835,
    "first_seen": 1797622331,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -238,13 +238,13 @@
    "list_ts": 1797622238,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m15254947198_1.jpg?1797633196&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m15254947198_1.jpg?1797633196",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "ZTXS",
    "seller_id": 152872069,
    "first_seen": 1797622331,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 85
   },
   {
@@ -266,7 +266,7 @@
    "seller": "CrmPuffPowe3",
    "seller_id": 835177325,
    "first_seen": 1797608404,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -304,13 +304,13 @@
    "list_ts": 1797591559,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m94955700904_1.jpg?1797591559&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m94955700904_1.jpg?1797591559",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Emily",
    "seller_id": 189141352,
    "first_seen": 1797591627,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 8
   },
   {
@@ -326,13 +326,13 @@
    "list_ts": 1797591509,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m85943538544_1.jpg?1797591509&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m85943538544_1.jpg?1797591509",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Emily",
    "seller_id": 189141352,
    "first_seen": 1797591627,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -392,13 +392,13 @@
    "list_ts": 1797591367,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m80099501132_1.jpg?1797591367&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m80099501132_1.jpg?1797591367",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Emily",
    "seller_id": 189141352,
    "first_seen": 1797591627,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -442,7 +442,7 @@
    "seller": "imaespawinterr",
    "seller_id": 408155125,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -464,7 +464,7 @@
    "seller": "imaespawinterr",
    "seller_id": 408155125,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -486,7 +486,7 @@
    "seller": "imaespawinterr",
    "seller_id": 408155125,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -508,7 +508,7 @@
    "seller": "imaespawinterr",
    "seller_id": 408155125,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -530,7 +530,7 @@
    "seller": "imaespawinterr",
    "seller_id": 408155125,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -552,7 +552,7 @@
    "seller": "imaespawinterr",
    "seller_id": 408155125,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -574,7 +574,7 @@
    "seller": "CrmPuffPowe3",
    "seller_id": 835177325,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -596,7 +596,7 @@
    "seller": "CrmPuffPowe3",
    "seller_id": 835177325,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 2.5
   },
   {
@@ -618,7 +618,7 @@
    "seller": "CrmPuffPowe3",
    "seller_id": 835177325,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 32
   },
   {
@@ -640,7 +640,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -662,7 +662,7 @@
    "seller": "Mimi",
    "seller_id": 343858330,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 25
   },
   {
@@ -684,7 +684,7 @@
    "seller": "imaespawinterr",
    "seller_id": 408155125,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -700,13 +700,13 @@
    "list_ts": 1797467565,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m43024034625_1.jpg?1797467565&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m43024034625_1.jpg?1797467565",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Sofia",
    "seller_id": 647717136,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -728,7 +728,7 @@
    "seller": "Mikochii",
    "seller_id": 816599648,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 17
   },
   {
@@ -750,7 +750,7 @@
    "seller": "star",
    "seller_id": 623305898,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 6
   },
   {
@@ -860,7 +860,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 18
   },
   {
@@ -882,7 +882,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 18
   },
   {
@@ -904,7 +904,7 @@
    "seller": "lxu0110",
    "seller_id": 144307874,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 50
   },
   {
@@ -926,7 +926,7 @@
    "seller": "auggloz",
    "seller_id": 857788015,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 6.6
   },
   {
@@ -948,7 +948,7 @@
    "seller": "Saturday Mail Drops!",
    "seller_id": 935848504,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 35
   },
   {
@@ -970,7 +970,7 @@
    "seller": "ttsand",
    "seller_id": 408694463,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 16
   },
   {
@@ -992,7 +992,7 @@
    "seller": "Danny",
    "seller_id": 685467798,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 58
   },
   {
@@ -1014,7 +1014,7 @@
    "seller": "wookie",
    "seller_id": 389386775,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -1036,7 +1036,7 @@
    "seller": "wookie",
    "seller_id": 389386775,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 9.5
   },
   {
@@ -1058,7 +1058,7 @@
    "seller": "jess",
    "seller_id": 854112869,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 15
   },
   {
@@ -1080,7 +1080,7 @@
    "seller": "jess",
    "seller_id": 854112869,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 15
   },
   {
@@ -1102,7 +1102,7 @@
    "seller": "lzlz",
    "seller_id": 780391667,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 9.78
   },
   {
@@ -1118,13 +1118,13 @@
    "list_ts": 1797211394,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m55942634661_1.jpg?1797211394&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m55942634661_1.jpg?1797211394",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 6.5
   },
   {
@@ -1140,13 +1140,13 @@
    "list_ts": 1797211366,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m71549322741_1.jpg?1797211366&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m71549322741_1.jpg?1797211366",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -1162,13 +1162,13 @@
    "list_ts": 1797211337,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m70411208102_1.jpg?1797211337&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m70411208102_1.jpg?1797211337",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 18
   },
   {
@@ -1184,13 +1184,13 @@
    "list_ts": 1797211309,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m88924965118_1.jpg?1797211309&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m88924965118_1.jpg?1797211309",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 7
   },
   {
@@ -1206,13 +1206,13 @@
    "list_ts": 1797211272,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m31697197378_1.jpg?1797211272&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m31697197378_1.jpg?1797211272",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 8.5
   },
   {
@@ -1228,13 +1228,13 @@
    "list_ts": 1797211237,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m38913309761_1.jpg?1797211237&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m38913309761_1.jpg?1797211237",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 5
   },
   {
@@ -1250,13 +1250,13 @@
    "list_ts": 1797211203,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m13874334587_1.jpg?1797211203&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m13874334587_1.jpg?1797211203",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 8
   },
   {
@@ -1272,13 +1272,13 @@
    "list_ts": 1797211169,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m12720377931_1.jpg?1797211169&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m12720377931_1.jpg?1797211169",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 7
   },
   {
@@ -1294,13 +1294,13 @@
    "list_ts": 1797211134,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m14936117774_1.jpg?1797211134&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m14936117774_1.jpg?1797211134",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 22
   },
   {
@@ -1316,13 +1316,13 @@
    "list_ts": 1797211102,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m46993721555_1.jpg?1797211102&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m46993721555_1.jpg?1797211102",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 6
   },
   {
@@ -1338,13 +1338,13 @@
    "list_ts": 1797211071,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m37843016935_1.jpg?1797211071&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m37843016935_1.jpg?1797211071",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 4
   },
   {
@@ -1360,13 +1360,13 @@
    "list_ts": 1797211042,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m58494190000_1.jpg?1797211042&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m58494190000_1.jpg?1797211042",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 6
   },
   {
@@ -1382,13 +1382,13 @@
    "list_ts": 1797211016,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m10021004842_1.jpg?1797211016&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m10021004842_1.jpg?1797211016",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 4
   },
   {
@@ -1410,7 +1410,7 @@
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 8
   },
   {
@@ -1426,13 +1426,13 @@
    "list_ts": 1797210962,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m77270642867_1.jpg?1797210962&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m77270642867_1.jpg?1797210962",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -1448,13 +1448,13 @@
    "list_ts": 1797210922,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m13291582178_1.jpg?1797210922&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m13291582178_1.jpg?1797210922",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -1470,13 +1470,13 @@
    "list_ts": 1797210886,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m52210198324_1.jpg?1797210886&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m52210198324_1.jpg?1797210886",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 5
   },
   {
@@ -1492,13 +1492,13 @@
    "list_ts": 1797210848,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m78543787648_1.jpg?1797210848&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m78543787648_1.jpg?1797210848",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 7
   },
   {
@@ -1514,13 +1514,13 @@
    "list_ts": 1797210816,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m92529398353_1.jpg?1797210816&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m92529398353_1.jpg?1797210816",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 5
   },
   {
@@ -1536,13 +1536,13 @@
    "list_ts": 1797210785,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m76809923756_1.jpg?1797210785&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m76809923756_1.jpg?1797210785",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2.5
   },
   {
@@ -1558,13 +1558,13 @@
    "list_ts": 1797210755,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m95206624855_1.jpg?1797210755&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m95206624855_1.jpg?1797210755",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2.5
   },
   {
@@ -1580,13 +1580,13 @@
    "list_ts": 1797210722,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m74974206166_1.jpg?1797210722&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m74974206166_1.jpg?1797210722",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2.5
   },
   {
@@ -1602,13 +1602,13 @@
    "list_ts": 1797210696,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m22010693909_1.jpg?1797210696&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m22010693909_1.jpg?1797210696",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2.5
   },
   {
@@ -1624,13 +1624,13 @@
    "list_ts": 1797210651,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m23663194823_1.jpg?1797210651&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m23663194823_1.jpg?1797210651",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -1646,13 +1646,13 @@
    "list_ts": 1797210620,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m67494307862_1.jpg?1797210620&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m67494307862_1.jpg?1797210620",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2.5
   },
   {
@@ -1668,13 +1668,13 @@
    "list_ts": 1797210588,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m81258763565_1.jpg?1797210588&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m81258763565_1.jpg?1797210588",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 1.2
   },
   {
@@ -1690,13 +1690,13 @@
    "list_ts": 1797210549,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m11722504513_1.jpg?1797210549&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m11722504513_1.jpg?1797210549",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 8
   },
   {
@@ -1712,13 +1712,13 @@
    "list_ts": 1797210516,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m39669123053_1.jpg?1797210516&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m39669123053_1.jpg?1797210516",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 1.3
   },
   {
@@ -1734,13 +1734,13 @@
    "list_ts": 1797210483,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m44346053209_1.jpg?1797210483&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m44346053209_1.jpg?1797210483",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 1.3
   },
   {
@@ -1756,13 +1756,13 @@
    "list_ts": 1797210457,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m44943356737_1.jpg?1797210457&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m44943356737_1.jpg?1797210457",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 1.5
   },
   {
@@ -1778,13 +1778,13 @@
    "list_ts": 1797210429,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m95945176271_1.jpg?1797210429&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m95945176271_1.jpg?1797210429",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Evelyn_iuuvo",
    "seller_id": 969156882,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 5
   },
   {
@@ -1806,7 +1806,7 @@
    "seller": "Candice",
    "seller_id": 401682388,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 20
   },
   {
@@ -1850,7 +1850,7 @@
    "seller": "sowichuu (READ BIO)",
    "seller_id": 125817353,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 17.85
   },
   {
@@ -1872,7 +1872,7 @@
    "seller": "Sandeoki",
    "seller_id": 481015077,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 3
   },
   {
@@ -1888,13 +1888,13 @@
    "list_ts": 1797163130,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m62730221773_1.jpg?1797163130&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m62730221773_1.jpg?1797163130",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Multiluvr09",
    "seller_id": 247954942,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -1910,13 +1910,13 @@
    "list_ts": 1797163057,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m92569880864_1.jpg?1797163057&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m92569880864_1.jpg?1797163057",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Multiluvr09",
    "seller_id": 247954942,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -1932,13 +1932,13 @@
    "list_ts": 1797163000,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m54817813324_1.jpg?1797163000&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m54817813324_1.jpg?1797163000",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Multiluvr09",
    "seller_id": 247954942,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -1954,13 +1954,13 @@
    "list_ts": 1797162624,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m31159694859_1.jpg?1797162624&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m31159694859_1.jpg?1797162624",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Multiluvr09",
    "seller_id": 247954942,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 4
   },
   {
@@ -1976,13 +1976,13 @@
    "list_ts": 1797162485,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m49141313240_1.jpg?1797162485&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m49141313240_1.jpg?1797162485",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Multiluvr09",
    "seller_id": 247954942,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 4
   },
   {
@@ -1998,13 +1998,13 @@
    "list_ts": 1797162323,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m99652639054_1.jpg?1797162323&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m99652639054_1.jpg?1797162323",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Multiluvr09",
    "seller_id": 247954942,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 1
   },
   {
@@ -2026,7 +2026,7 @@
    "seller": "Multiluvr09",
    "seller_id": 247954942,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 1.5
   },
   {
@@ -2048,7 +2048,7 @@
    "seller": "lxu0110",
    "seller_id": 144307874,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 35
   },
   {
@@ -2070,7 +2070,7 @@
    "seller": "blue",
    "seller_id": 242134957,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -2092,7 +2092,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 10
   },
   {
@@ -2114,7 +2114,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 10
   },
   {
@@ -2136,7 +2136,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 6
   },
   {
@@ -2158,7 +2158,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -2180,7 +2180,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1797574973,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 35
   },
   {
@@ -2196,13 +2196,13 @@
    "list_ts": 1797126774,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m89673273804_1.jpg?1797126774&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m89673273804_1.jpg?1797126774",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Multiluvr09",
    "seller_id": 247954942,
    "first_seen": 1797574973,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 3.5
   },
   {
@@ -2218,13 +2218,13 @@
    "list_ts": 1797044115,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m44048076192_1.jpg?1797044115&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m44048076192_1.jpg?1797044115",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "Jennifer Gonzalez",
    "seller_id": 840871504,
    "first_seen": 1797044418,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 5.42
   },
   {
@@ -2246,7 +2246,7 @@
    "seller": "kai :3",
    "seller_id": 233931409,
    "first_seen": 1797026394,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 1.47
   },
   {
@@ -2268,7 +2268,7 @@
    "seller": "kuromi PLS READ BIO!",
    "seller_id": 487476341,
    "first_seen": 1797025195,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -2312,7 +2312,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1797011395,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -2334,7 +2334,7 @@
    "seller": "Lillian",
    "seller_id": 416098306,
    "first_seen": 1797003595,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -2356,7 +2356,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1797001794,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 20
   },
   {
@@ -2378,7 +2378,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1797001794,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 20
   },
   {
@@ -2400,7 +2400,7 @@
    "seller": "neocityy",
    "seller_id": 775207722,
    "first_seen": 1796973593,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 10
   },
   {
@@ -2422,7 +2422,7 @@
    "seller": "ciarra",
    "seller_id": 897435500,
    "first_seen": 1796970020,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 20
   },
   {
@@ -2444,7 +2444,7 @@
    "seller": "Dulce",
    "seller_id": 544430007,
    "first_seen": 1796967598,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 4.23
   },
   {
@@ -2466,7 +2466,7 @@
    "seller": "Dulce",
    "seller_id": 544430007,
    "first_seen": 1796967598,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 4.23
   },
   {
@@ -2526,13 +2526,13 @@
    "list_ts": 1796932971,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m10875289074_1.jpg?1796933287&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m10875289074_1.jpg?1796933287",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "qiuuu26",
    "seller_id": 806320363,
    "first_seen": 1796933398,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 14
   },
   {
@@ -2554,7 +2554,7 @@
    "seller": "ttsand",
    "seller_id": 408694463,
    "first_seen": 1796933398,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 15
   },
   {
@@ -2576,7 +2576,7 @@
    "seller": "ttsand",
    "seller_id": 408694463,
    "first_seen": 1796932806,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 14
   },
   {
@@ -2598,7 +2598,7 @@
    "seller": "ttsand",
    "seller_id": 408694463,
    "first_seen": 1796932204,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 16
   },
   {
@@ -2620,7 +2620,7 @@
    "seller": "Mimi",
    "seller_id": 343858330,
    "first_seen": 1796928009,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 25
   },
   {
@@ -2636,13 +2636,13 @@
    "list_ts": 1796921807,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m19312474187_1.jpg?1796921807&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m19312474187_1.jpg?1796921807",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "xgfdcb(read bio)",
    "seller_id": 288572061,
    "first_seen": 1796922002,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 60
   },
   {
@@ -2664,7 +2664,7 @@
    "seller": "taoy_peach",
    "seller_id": 174369348,
    "first_seen": 1796866801,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -2686,7 +2686,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1796865000,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 20
   },
   {
@@ -2708,7 +2708,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1796865000,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 22
   },
   {
@@ -2730,7 +2730,7 @@
    "seller": "kukuturq(read bio)",
    "seller_id": 381848193,
    "first_seen": 1796861412,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 18
   },
   {
@@ -2752,7 +2752,7 @@
    "seller": "lzlz",
    "seller_id": 780391667,
    "first_seen": 1796856601,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 10.29
   },
   {
@@ -2768,13 +2768,13 @@
    "list_ts": 1796850408,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m79478814716_1.jpg?1796850408&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m79478814716_1.jpg?1796850408",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "* ♩",
    "seller_id": 198422692,
    "first_seen": 1796850604,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 4
   },
   {
@@ -2790,13 +2790,13 @@
    "list_ts": 1796850323,
    "thumb_url": "https://u-mercari-images.mercdn.net/photos/m72534082980_1.jpg?1796850422&width=200&height=200",
    "img_url": "https://u-mercari-images.mercdn.net/photos/m72534082980_1.jpg?1796850422",
-   "sold": true,
+   "sold": false,
    "cond_id": null,
    "query_label": "zhanghao",
    "seller": "* ♩",
    "seller_id": 198422692,
    "first_seen": 1796850604,
-   "last_seen": 1797704408,
+   "last_seen": 1797705619,
    "prev_price_usd": 1
   },
   {
@@ -2818,7 +2818,7 @@
    "seller": "Sweet Choco pie",
    "seller_id": 383158263,
    "first_seen": 1796848214,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 6.99
   },
   {
@@ -2840,7 +2840,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1796801406,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -2862,7 +2862,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1796801406,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 10
   },
   {
@@ -2884,7 +2884,7 @@
    "seller": "sohnbl",
    "seller_id": 751655740,
    "first_seen": 1796781597,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 9
   },
   {
@@ -2906,7 +2906,7 @@
    "seller": "sohnbl",
    "seller_id": 751655740,
    "first_seen": 1796781597,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 9
   },
   {
@@ -2928,7 +2928,7 @@
    "seller": "shmoney",
    "seller_id": 792997778,
    "first_seen": 1796779793,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 56
   },
   {
@@ -2950,7 +2950,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1796774394,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -2972,7 +2972,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1796769592,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 22
   },
   {
@@ -2994,7 +2994,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1796768993,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 20
   },
   {
@@ -3038,7 +3038,7 @@
    "seller": "blueflame77",
    "seller_id": 953637835,
    "first_seen": 1796751626,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 26
   },
   {
@@ -3060,7 +3060,7 @@
    "seller": "READ PROFILE PLS",
    "seller_id": 213711640,
    "first_seen": 1796715603,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 44
   },
   {
@@ -3082,7 +3082,7 @@
    "seller": "ella",
    "seller_id": 556881704,
    "first_seen": 1796711412,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 2
   },
   {
@@ -3126,7 +3126,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1796692209,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 15
   },
   {
@@ -3148,7 +3148,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1796691600,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12
   },
   {
@@ -3170,7 +3170,7 @@
    "seller": "rickyhao_520725",
    "seller_id": 351641261,
    "first_seen": 1796690390,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 20
   },
   {
@@ -3192,7 +3192,7 @@
    "seller": "carrie",
    "seller_id": 144584228,
    "first_seen": 1796689796,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 9.5
   },
   {
@@ -3214,7 +3214,7 @@
    "seller": "txtyundiary",
    "seller_id": 957411387,
    "first_seen": 1796687998,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 11.03
   },
   {
@@ -3236,7 +3236,7 @@
    "seller": "txtyundiary",
    "seller_id": 957411387,
    "first_seen": 1796686699,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 8.15
   },
   {
@@ -3258,7 +3258,7 @@
    "seller": "page.youth lookatbio",
    "seller_id": 825835987,
    "first_seen": 1796683190,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 5.32
   },
   {
@@ -3280,7 +3280,7 @@
    "seller": "lzlz",
    "seller_id": 780391667,
    "first_seen": 1796679603,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 9
   },
   {
@@ -3324,7 +3324,7 @@
    "seller": "Ky Kasselman",
    "seller_id": 845580011,
    "first_seen": 1796599192,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 35
   },
   {
@@ -3346,7 +3346,7 @@
    "seller": "Bebe",
    "seller_id": 619044703,
    "first_seen": 1796587802,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 4
   },
   {
@@ -3390,7 +3390,7 @@
    "seller": "CrmPuffPowe3",
    "seller_id": 835177325,
    "first_seen": 1796518789,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 14
   },
   {
@@ -3412,7 +3412,7 @@
    "seller": "huiwon",
    "seller_id": 684791133,
    "first_seen": 1796509804,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 5.4
   },
   {
@@ -3434,7 +3434,7 @@
    "seller": "huiwon",
    "seller_id": 684791133,
    "first_seen": 1796509804,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 9
   },
   {
@@ -3698,7 +3698,7 @@
    "seller": "mattchurro",
    "seller_id": 769302393,
    "first_seen": 1795158187,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 6.37
   },
   {
@@ -3720,7 +3720,7 @@
    "seller": "fantasists",
    "seller_id": 174171590,
    "first_seen": 1795158187,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12.99
   },
   {
@@ -3742,7 +3742,7 @@
    "seller": "fantasists",
    "seller_id": 174171590,
    "first_seen": 1795158187,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12.24
   },
   {
@@ -3764,7 +3764,7 @@
    "seller": "fantasists",
    "seller_id": 174171590,
    "first_seen": 1795158187,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 12.24
   },
   {
@@ -3786,7 +3786,7 @@
    "seller": "fantasists",
    "seller_id": 174171590,
    "first_seen": 1795158187,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 15.99
   },
   {
@@ -3808,7 +3808,7 @@
    "seller": "fantasists",
    "seller_id": 174171590,
    "first_seen": 1795158187,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 19.99
   },
   {
@@ -3830,7 +3830,7 @@
    "seller": "fantasists",
    "seller_id": 174171590,
    "first_seen": 1795158187,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 13.99
   },
   {
@@ -3852,11 +3852,19 @@
    "seller": "C_svt",
    "seller_id": 778481752,
    "first_seen": 1795158187,
-   "last_seen": 1797705016,
+   "last_seen": 1797705619,
    "prev_price_usd": 7.42
   }
  ],
  "runs": [
+  {
+   "ran_at": "2026-12-19T18:40:19.000Z",
+   "win_hours": 72,
+   "fetched": 435,
+   "matched": 148,
+   "fresh": 0,
+   "changed": 0
+  },
   {
    "ran_at": "2026-12-19T18:30:16.000Z",
    "win_hours": 72,
@@ -4171,14 +4179,6 @@
   },
   {
    "ran_at": "2026-12-19T12:20:08.000Z",
-   "win_hours": 72,
-   "fetched": 440,
-   "matched": 156,
-   "fresh": 0,
-   "changed": 0
-  },
-  {
-   "ran_at": "2026-12-19T12:10:00.000Z",
    "win_hours": 72,
    "fetched": 440,
    "matched": 156,
