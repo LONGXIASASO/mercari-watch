@@ -41,16 +41,28 @@ jobs:
           # 美区走自己的订阅（V19-50G，美国 Vultr 节点），不再占用 SakuraCat 的韩国住宅流量
           # 没配 MERCARI_US_SUB_URL 时回落到 POCA_SUB_URL
           POCA_SUB_URL: ${{ secrets.MERCARI_US_SUB_URL || secrets.POCA_SUB_URL }}
+          # ⚠️ 固定版本，别用 releases/latest：12-22 15:39 刚发 v26.12.22 时 latest 拉到残缺 zip，
+          #    之后新版又让整份配置加载失败（allowInsecure），美区从此 34 小时全挂。
+          XRAY_VER: v26.11.9
         run: |
           set -o pipefail
-          curl -sSL -m 180 -o /tmp/xray.zip \
-            https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
+          curl -fsSL -m 180 -o /tmp/xray.zip \
+            https://github.com/XTLS/Xray-core/releases/download/$XRAY_VER/Xray-linux-64.zip
+          if ! unzip -tq /tmp/xray.zip >/dev/null 2>&1; then
+            echo "zip 校验失败，重下一次"; sleep 5
+            curl -fsSL -m 180 -o /tmp/xray.zip \
+              https://github.com/XTLS/Xray-core/releases/download/$XRAY_VER/Xray-linux-64.zip
+          fi
           mkdir -p /tmp/xray && unzip -oq /tmp/xray.zip -d /tmp/xray
           chmod +x /tmp/xray/xray
+          /tmp/xray/xray version | head -1
           node us/_sub2xray_us.js --out /tmp/xray.json --port 7891 2>&1 | head -20
           if [ ! -s /tmp/xray.json ]; then echo "::error::订阅解析失败"; exit 1; fi
           nohup /tmp/xray/xray -c /tmp/xray.json > /tmp/xray.log 2>&1 &
           sleep 6
+          if ! pgrep -f '/tmp/xray/xray -c' >/dev/null; then
+            echo "::error::Xray 启动失败"; cat /tmp/xray.log; exit 1
+          fi
 
       - name: 选美国出口
         if: ${{ github.event.inputs.digest_replay == '' }}
