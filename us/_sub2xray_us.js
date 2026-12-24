@@ -74,7 +74,8 @@ function vmessOut(uri) {
   const net = j.net || 'tcp';
   const sec = (j.tls === 'tls' || j.tls === true) ? 'tls' : 'none';
   const ss = { network: net, security: sec };
-  if (sec === 'tls') ss.tlsSettings = { serverName: j.sni || host, allowInsecure: false };
+  // ⚠️ Xray 26.12.22 起 `allowInsecure` 已彻底不可用：写进配置整份加载失败 → 一律不写（与卡市 _sub2xray.js 同规则）
+  if (sec === 'tls') ss.tlsSettings = { serverName: j.sni || host };
   if (net === 'ws') {
     ss.wsSettings = { path: j.path || '/', headers: { Host: host } };
   } else if (net === 'grpc') {
@@ -99,8 +100,8 @@ function trojanOut(uri) {
   //    美区 11 个美国节点全灭：02:29 起跑 6 分钟一个都探不到，报「没有可用的美国节点」。
   //    与卡市 `_sub2xray.js` 同源同修法，⛔ 别再改回 `q.get('sni') || u.hostname`。
   const host = q.get('sni') || q.get('peer') || u.hostname;
-  const insecure = q.get('allowInsecure') === '1' || q.get('insecure') === '1';
-  const ss = { network: net, security: 'tls', tlsSettings: { serverName: host, allowInsecure: insecure } };
+  // ⚠️ Xray 26.12.22 起删除 allowInsecure 字段 → 不再输出
+  const ss = { network: net, security: 'tls', tlsSettings: { serverName: host } };
   if (net === 'ws') ss.wsSettings = { path: q.get('path') || '/', headers: { Host: q.get('host') || host } };
   return {
     name: decodeURIComponent(u.hash.slice(1)) || u.hostname,
@@ -118,7 +119,7 @@ function vlessOut(uri) {
   const sec = q.get('security') || 'none';
   const host = q.get('sni') || q.get('host') || u.hostname;
   const ss = { network: net, security: sec };
-  if (sec === 'tls') ss.tlsSettings = { serverName: host, allowInsecure: false };
+  if (sec === 'tls') ss.tlsSettings = { serverName: host };
   if (sec === 'reality') {
     ss.realitySettings = {
       serverName: q.get('sni') || u.hostname,
@@ -180,10 +181,8 @@ function clashOut(o) {
   const host = String(wsHead.Host || wsHead.host || o.servername || o.sni || server);
   const ss = { network: net, security: tls ? 'tls' : 'none' };
   if (tls) {
-    ss.tlsSettings = {
-      serverName: String(o.servername || o.sni || host),
-      allowInsecure: o['skip-cert-verify'] === true || o['skip-cert-verify'] === 'true',
-    };
+    // ⚠️ Xray 26.12.22 起删除 allowInsecure，输出该字段会让整份配置加载失败 → 一律不写
+    ss.tlsSettings = { serverName: String(o.servername || o.sni || host) };
   }
   if (net === 'ws') ss.wsSettings = { path: String(wsOpts.path || '/'), headers: { Host: host } };
   else if (net === 'grpc') {
