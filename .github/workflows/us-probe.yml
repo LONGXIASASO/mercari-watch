@@ -21,10 +21,12 @@ jobs:
         env:
           # 美区走自己的订阅（V19-50G），没配则回落 POCA_SUB_URL
           POCA_SUB_URL: ${{ secrets.MERCARI_US_SUB_URL || secrets.POCA_SUB_URL }}
+          # 固定版本，别用 releases/latest（12-22 新版本把美区整挂了 34 小时）
+          XRAY_VER: v26.11.9
         run: |
           set -o pipefail
-          curl -sSL -m 180 -o /tmp/xray.zip \
-            https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
+          curl -fsSL -m 180 -o /tmp/xray.zip \
+            https://github.com/XTLS/Xray-core/releases/download/$XRAY_VER/Xray-linux-64.zip
           mkdir -p /tmp/xray && unzip -oq /tmp/xray.zip -d /tmp/xray
           chmod +x /tmp/xray/xray
           node us/_sub2xray_us.js --out /tmp/xray.json --port 7891 2>&1 | head -40
